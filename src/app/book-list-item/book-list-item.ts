@@ -10,7 +10,6 @@ import { Highlight} from '../directives/highlight';
     TitleCasePipe,
     SlicePipe,
     TruncatePipe,
-    Highlight
   ],
   selector: 'app-book-list-item',
   hostDirectives: [

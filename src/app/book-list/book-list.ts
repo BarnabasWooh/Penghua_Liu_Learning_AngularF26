@@ -12,6 +12,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -32,6 +33,7 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class BookList {
   private bookService = inject(BookService);
+  private snackBar = inject(MatSnackBar);
   // Read the loading state.
   loading = this.bookService.loading;
   bookList = this.bookService.bookList;
@@ -54,9 +56,10 @@ export class BookList {
   onChildAction(event: BookEvent) {
     this.bookService.removeBook(event.id);
 }
-// Delete a book from the local list
-  deleteBook(id: string | number): void{
+// Delete the book and display a message.
+  deleteBook(id: string | number): void {
     this.bookService.removeBook(id);
+    this.snackBar.open('Book deleted', 'OK', { duration: 2000 });
   }
   // A new search starts from the first page.
   protected search(value: string): void {

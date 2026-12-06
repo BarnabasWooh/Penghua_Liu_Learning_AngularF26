@@ -4,7 +4,7 @@
   <p>category: {{ selectedBook.category }}</p>
 
   <!-- Toggle the saved state of the selected book. -->
-  <button type="button" (click)="savedService.toggle(String(selectedBook.id))">
+  <button type="button" (click)="toggleSaved(String(selectedBook.id))">
     {{ savedService.isSaved(String(selectedBook.id)) ? 'Unsave' : 'Save' }}
   </button>
 } @else {

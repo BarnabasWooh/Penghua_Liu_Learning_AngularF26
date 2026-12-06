@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 // Validator for whitespace
 function noWhitespace(control: AbstractControl): ValidationErrors | null {
   const value = control.value as string;
@@ -44,6 +44,7 @@ export class BookForm {
   private fb = inject(FormBuilder);
   private bookService = inject  (BookService);
   private router = inject (Router);
+  private snackBar = inject(MatSnackBar);
   private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
 
   // Add optional tag to add and remove rows.
@@ -83,12 +84,13 @@ export class BookForm {
         ...existingBook,
         ...formValue
       });
-
+      this.snackBar.open('Book updated', 'OK', { duration: 2000 });
       this.router.navigate(['/books', currentId]);
     } else {
       const id = this.bookService.nextId();
 
       this.bookService.addBook({ id, ...formValue });
+      this.snackBar.open('Book added', 'OK', { duration: 2000 });
 
       this.bookForm.reset();
       this.router.navigate(['/books', id]);

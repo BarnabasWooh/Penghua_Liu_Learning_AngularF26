@@ -130,6 +130,9 @@ Button: Book Form and Book List
 Progress Bar: Book List
 
 Paginator: Book List
+Dialog: Book List
+Snack Bar: Book Form, Book List and Book Detail
+
 ### Pagination
 
 I used server-side pagination because the Open Library API supports page and limit.

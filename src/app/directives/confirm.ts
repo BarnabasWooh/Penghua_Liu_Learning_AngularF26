@@ -1,21 +1,24 @@
-import { Directive, input, output } from '@angular/core';
+import { Directive, inject, input, output } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 
 @Directive({
   selector: '[appConfirm]',
-
-  // Listen for clicks on the host element.
-  host:{'(click)': 'askConfirmation()',},
+  host: { '(click)': 'askConfirmation()' },
 })
 export class Confirm {
-  // Receive the confimation question from the HTML attribute.
-  question = input ("Are you sure?", { alias: 'appConfirm'});
-
-  //Emit an event when the user confirms
+  question = input('Are you sure?', { alias: 'appConfirm' });
   confirmed = output<void>();
-  // Ask the user before emitting the confirm event
-  askConfirmation(){
-    if (confirm(this.question())){
-      this.confirmed.emit();
-    }
+
+  private dialog = inject(MatDialog);
+
+  // Emit only when the user confirms.
+  askConfirmation(): void {
+    this.dialog
+      .open(ConfirmDialog, { data: { message: this.question() } })
+      .afterClosed()
+      .subscribe((ok) => {
+        if (ok) this.confirmed.emit();
+      });
   }
 }

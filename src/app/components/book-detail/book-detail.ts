@@ -3,6 +3,7 @@ import {BookService} from '../../services/book';
 import {AuthorLabelPipe} from '../../pipes/author-label-pipe';
 import {Highlight} from '../../directives/highlight';
 import {Saved} from '../../services/saved';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [AuthorLabelPipe, Highlight],
@@ -12,6 +13,7 @@ import {Saved} from '../../services/saved';
 })
 export class BookDetail implements OnInit, OnDestroy {
   private bookService = inject(BookService);
+  private snackBar = inject(MatSnackBar);
   protected savedService = inject(Saved);
 
   id = input<string>();
@@ -43,4 +45,14 @@ export class BookDetail implements OnInit, OnDestroy {
   }
 
   protected readonly String = String;
+  // Toggle the saved state and show a message.
+  protected toggleSaved(id: string): void {
+    this.savedService.toggle(id);
+
+    if (this.savedService.isSaved(id)) {
+      this.snackBar.open('Book saved', 'OK', { duration: 2000 });
+    } else {
+      this.snackBar.open('Book unsaved', 'OK', { duration: 2000 });
+    }
+  }
 }

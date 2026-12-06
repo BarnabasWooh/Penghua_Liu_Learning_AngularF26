@@ -9,6 +9,9 @@ import {Confirm} from '../directives/confirm';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   imports: [
@@ -18,7 +21,10 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     Confirm,
     MatCardModule,
     MatButtonModule,
-    MatProgressBarModule
+    MatProgressBarModule,
+    MatPaginatorModule,
+    MatFormFieldModule,
+    MatInputModule,
   ],
   selector: 'app-book-list',
   styleUrl: './book-list.css',
@@ -29,7 +35,14 @@ export class BookList {
   // Read the loading state.
   loading = this.bookService.loading;
   bookList = this.bookService.bookList;
+  // Read the pagination state.
+  query = this.bookService.query;
+  pageIndex = this.bookService.pageIndex;
+  pageSize = this.bookService.pageSize;
+  total = this.bookService.total;
 
+  apiBooks = this.bookService.apiBooks;
+  myBooks = this.bookService.myBooks;
   booksWithDescription = this.bookService.booksWithDescription;
 
   booksWithDescriptionCount = this.bookService.booksWithDescriptionCount;
@@ -44,5 +57,18 @@ export class BookList {
 // Delete a book from the local list
   deleteBook(id: string | number): void{
     this.bookService.removeBook(id);
+  }
+  // A new search starts from the first page.
+  protected search(value: string): void {
+    this.query.set(value);
+    this.pageIndex.set(0);
+    this.bookService.load();
+  }
+
+// Load the selected page.
+  protected onPage(e: PageEvent): void {
+    this.pageIndex.set(e.pageIndex);
+    this.pageSize.set(e.pageSize);
+    this.bookService.load();
   }
 }

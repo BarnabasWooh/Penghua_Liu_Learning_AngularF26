@@ -37,6 +37,8 @@ export function mapOpenLibraryBook(apiBook: OpenLibraryBook): Book {
 
 // Define the response structure from the OpenLibrary API.
 export interface OpenLibraryResponse {
+  numFound?: number;
+  num_found?: number;
   // Store the list of books returned from the API
   docs: OpenLibraryBook[];
 }

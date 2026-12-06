@@ -128,3 +128,9 @@ Indigo creates a calm and professional appearance for a book library application
 Card: Book List 
 Button: Book Form and Book List 
 Progress Bar: Book List
+
+Paginator: Book List
+### Pagination
+
+I used server-side pagination because the Open Library API supports page and limit.
+

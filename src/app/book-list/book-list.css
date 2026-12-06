@@ -65,3 +65,13 @@
 .book-actions a:hover {
   background-color: #dce8f2;
 }
+/* Search bar layout. */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-bar mat-form-field {
+  flex: 1;
+}

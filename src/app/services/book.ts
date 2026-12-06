@@ -20,7 +20,11 @@ export class BookService {
 // track the loading and error states
 loading = signal(false);
 error = signal<string | null>(null);
-
+// Pagination and search state.
+  query = signal('Christian spiritual growth');
+  pageIndex = signal(0);
+  pageSize = signal(10);
+  total = signal(0);
   constructor() {
     // Save user-created books whenever they change.
     effect(() => {
@@ -45,18 +49,21 @@ error = signal<string | null>(null);
   this.error.set(null);
 
 // Send a get request to open library.
-this.http.get<OpenLibraryResponse>(
-  `${this.apiBaseUrl}/search.json?q=Christian+spiritual+growth&limit=20`,
-{
-  params: {
-    q: 'Christian spiritual growth',
-  limit: 20
-}
-}
-  ).pipe(
-    // Get the docs array and convert each item to Book.
-    map(response => response.docs.map(mapOpenLibraryBook))
-).subscribe({
+    this.http.get<OpenLibraryResponse>(
+      `${this.apiBaseUrl}/search.json`,
+      {
+        params: {
+          q: this.query(),
+          page: this.pageIndex() + 1,
+          limit: this.pageSize()
+        }
+      }
+    ).pipe(
+      map(response => {
+        this.total.set(response.numFound ?? response.num_found ?? 0);
+        return response.docs.map(mapOpenLibraryBook);
+      })
+    ).subscribe({
   next: (list) => {
     // Combine fresh API data with user-created books.
     this.books.set([...list, ...this.localBooks()]);
@@ -71,6 +78,12 @@ this.http.get<OpenLibraryResponse>(
 });
 }
 bookList = this.books.asReadonly();
+  // Separate API books from locally created books.
+  apiBooks = computed(() =>
+    this.books().filter(book => typeof book.id === 'string')
+  );
+
+  myBooks = this.localBooks.asReadonly();
 
 booksWithDescription = computed(() =>
 this.books().filter(book => book.description));

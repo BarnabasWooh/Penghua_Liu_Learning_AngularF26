@@ -1,16 +1,27 @@
+<h2>{{ total() | number }} books found</h2>
+
+<div class="search-bar">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Search Books</mat-label>
+    <input matInput #term [value]="query()"
+           (keyup.enter)="search(term.value)" />
+  </mat-form-field>
+
+  <button matButton="filled" type="button"
+          (click)="search(term.value)">
+    Search
+  </button>
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
 <div class="container">
-  <p>Changes are saved on this device only.</p>
-
-  <!-- Display the loading indicator. -->
-  @if (loading()) {
-    <mat-progress-bar mode="indeterminate" />
-  }
-
-  <!-- Display each book inside a Material card. -->
-  @for (book of bookList(); track book.id; let evenRow = $even) {
+  <!-- Display the current API page. -->
+  @for (book of apiBooks(); track book.id; let evenRow = $even) {
 
     <mat-card appearance="outlined" class="book-card">
-
       <mat-card-content>
         <app-book-list-item
           [item]="book"
@@ -20,7 +31,6 @@
       </mat-card-content>
 
       <mat-card-actions class="book-actions">
-
         <a matButton [routerLink]="['/books', book.id]">
           View Details
         </a>
@@ -29,30 +39,69 @@
           Edit
         </a>
 
-        <button matButton
-                type="button"
+        <button matButton type="button"
                 appConfirm="Are you sure you want to delete this book?"
                 (confirmed)="deleteBook(book.id)">
           Delete
         </button>
-
       </mat-card-actions>
-
     </mat-card>
 
   } @empty {
-    <p>No books now.</p>
+    @if (!loading()) {
+      <p>No books now.</p>
+    }
   }
-
-  <h3>Books with Description</h3>
-
-  @for (book of booksWithDescription(); track book.id) {
-    <p>{{ book.name }}</p>
-  }
-
-  <p>{{ booksWithDescriptionCount() | number: '1.0-1' }} books have descriptions.</p>
-
-  <p>{{ fantasyBookCount() }} Fantasy books.</p>
-  <p>Data source: {{ apiBaseUrl }}</p>
-
 </div>
+
+<!-- API pagination. -->
+<mat-paginator
+  [length]="total()"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[10, 20, 50]"
+  [showFirstLastButtons]="true"
+  (page)="onPage($event)"
+  aria-label="Select page of books" />
+
+<h2>My Books</h2>
+<p>Changes are saved on this device only.</p>
+
+<div class="container">
+  @for (book of myBooks(); track book.id; let evenRow = $even) {
+    <mat-card appearance="outlined" class="book-card">
+      <mat-card-content>
+        <app-book-list-item
+          [item]="book"
+          [isEven]="evenRow"
+          highlightColor="#D8F3DC" />
+      </mat-card-content>
+
+      <mat-card-actions class="book-actions">
+        <a matButton [routerLink]="['/books', book.id]">
+          View Details
+        </a>
+
+        <a matButton [routerLink]="['/books/edit', book.id]">
+          Edit
+        </a>
+
+        <button matButton type="button"
+                appConfirm="Are you sure you want to delete this book?"
+                (confirmed)="deleteBook(book.id)">
+          Delete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
+
+<h3>Books with Description</h3>
+
+@for (book of booksWithDescription(); track book.id) {
+  <p>{{ book.name }}</p>
+}
+
+<p>{{ booksWithDescriptionCount() | number: '1.0-1' }} books have descriptions.</p>
+<p>{{ fantasyBookCount() }} Fantasy books.</p>
+<p>Data source: {{ apiBaseUrl }}</p>

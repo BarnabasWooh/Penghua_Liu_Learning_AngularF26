@@ -120,3 +120,6 @@ ngOnInit implements initial input setting, but can't get the render done for sur
 
 ## localStorage
 Save bookID, rember saved list after refreshing. Sequencies are also saved.
+
+## Angular Material
+Indigo creates a calm and professional appearance for a book library application.

@@ -1,0 +1,24 @@
+@use '@angular/material' as mat;
+@use './theme-colors' as theme;
+
+// Apply the custom Material theme.
+html {
+  color-scheme: light dark;
+
+  @include mat.theme((
+    color: theme.$primary-palette,
+    typography: Roboto,
+    density: 0
+  ));
+
+  height: 100%;
+}
+
+// Follow the Material theme colors.
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}

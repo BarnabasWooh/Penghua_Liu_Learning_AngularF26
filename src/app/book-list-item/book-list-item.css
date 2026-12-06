@@ -1,6 +1,7 @@
 /* Style the inner book card */
 .card {
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--mat-sys-outline-variant);
+  background-color: var(--mat-sys-surface);
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 10px;
@@ -26,13 +27,13 @@
 /* Style the category */
 .card span {
   font-size: 14px;
-  color: #68778a;
+  color: var(--mat-sys-on-surface-variant);
 }
 
 /* Style the description */
 .card p {
   font-size: 13px;
   line-height: 1.6;
-  color: #64748b;
+  color: var(--mat-sys-on-surface);
   margin: 12px 0;
 }

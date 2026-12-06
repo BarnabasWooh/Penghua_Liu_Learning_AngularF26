@@ -123,3 +123,8 @@ Save bookID, rember saved list after refreshing. Sequencies are also saved.
 
 ## Angular Material
 Indigo creates a calm and professional appearance for a book library application.
+
+### Material Components
+Card: Book List 
+Button: Book Form and Book List 
+Progress Bar: Book List

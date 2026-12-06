@@ -1,39 +1,53 @@
 <div class="container">
   <p>Changes are saved on this device only.</p>
-  <!-- Display each book inside its own card -->
+
+  <!-- Display the loading indicator. -->
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <!-- Display each book inside a Material card. -->
   @for (book of bookList(); track book.id; let evenRow = $even) {
-    <!-- Highlight each book card on hover. -->
-    <div class="book-card" appHighlight>
 
-    <!-- Pass a highlight color to the component's host directive. -->
-    <app-book-list-item
-      [item]="book"
-      (actionEmitter)="onChildAction($event)"
-      [isEven]="evenRow"
-      highlightColor="#D8F3DC" />
+    <mat-card appearance="outlined" class="book-card">
 
-      <!-- Keep both action links together -->
-      <div class="book-actions">
-        <a [routerLink]="['/books', book.id]">View Details</a>
-        <a [routerLink]="['/books/edit', book.id]">Edit</a>
-        <!-- Delete the book only after the confirmation -->
-        <button type="button"
-                appConfirm = "Are you sure you want to delete this book?"
+      <mat-card-content>
+        <app-book-list-item
+          [item]="book"
+          (actionEmitter)="onChildAction($event)"
+          [isEven]="evenRow"
+          highlightColor="#D8F3DC" />
+      </mat-card-content>
+
+      <mat-card-actions class="book-actions">
+
+        <a matButton [routerLink]="['/books', book.id]">
+          View Details
+        </a>
+
+        <a matButton [routerLink]="['/books/edit', book.id]">
+          Edit
+        </a>
+
+        <button matButton
+                type="button"
+                appConfirm="Are you sure you want to delete this book?"
                 (confirmed)="deleteBook(book.id)">
           Delete
         </button>
-      </div>
 
-    </div>
+      </mat-card-actions>
 
-  }@empty {
-  <p>No books now.</p>
-}
+    </mat-card>
+
+  } @empty {
+    <p>No books now.</p>
+  }
 
   <h3>Books with Description</h3>
 
-  @for (book of booksWithDescription(); track book.id){
-    <p>{{book.name}}</p>
+  @for (book of booksWithDescription(); track book.id) {
+    <p>{{ book.name }}</p>
   }
 
   <p>{{ booksWithDescriptionCount() | number: '1.0-1' }} books have descriptions.</p>

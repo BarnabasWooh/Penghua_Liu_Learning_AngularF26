@@ -31,23 +31,9 @@
     grid-template-columns: 1fr;
   }
 }
-/* Style each book card */
+/* Material card styling. */
 .book-card {
-  background-color: #ffffff;
-  border: 1px solid #e8e8e8;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-  min-height: 480px;
-  box-sizing: border-box;
-  /* Keep the content and buttons aligned */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-
-  /* Add a smooth hover effect */
-  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem;
 }
 
 /* Lift the card slightly when hovered */

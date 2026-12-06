@@ -1,65 +1,83 @@
 <h2>{{ isEditMode() ? 'Edit Book' : 'Add Book' }}</h2>
 
-<form class="book-form" [formGroup]="bookForm" (ngSubmit)="onSubmit()">
-  <label>
-    Name
-    <input #firstField type="text" formControlName="name" />
-  </label>
-  @if (bookForm.controls.name.touched) {
+<form class="book-form" [formGroup]="bookForm"
+      (ngSubmit)="onSubmit()">
+
+  <!-- Name -->
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput #firstField formControlName="name" />
+    <mat-hint>Enter the title of the book.</mat-hint>
+
     @if (bookForm.controls.name.hasError('required')) {
-      <p class="error">Name is required.</p>
+      <mat-error>Name is required.</mat-error>
+    } @else if (bookForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must be at least 2 characters.</mat-error>
+    } @else if (bookForm.controls.name.hasError('whitespace')) {
+      <mat-error>Name cannot contain only spaces.</mat-error>
     }
-    @if (bookForm.controls.name.hasError('minlength')) {
-      <p class="error">Name must be at least 2 characters.</p>
+  </mat-form-field>
+
+  <!-- Author -->
+  <mat-form-field appearance="outline">
+    <mat-label>Author</mat-label>
+    <input matInput formControlName="author" />
+
+    @if (bookForm.controls.author.hasError('required')) {
+      <mat-error>Author is required.</mat-error>
     }
-    @if (bookForm.controls.name.hasError('whitespace')) {
-      <p class="error">Name cannot contain only spaces.</p>
-    }
+  </mat-form-field>
+
+  <!-- Category -->
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select formControlName="category">
+      @for (category of categories; track category) {
+        <mat-option [value]="category">{{ category }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Description -->
+  <mat-form-field appearance="outline">
+    <mat-label>Description</mat-label>
+    <input matInput formControlName="description" />
+  </mat-form-field>
+
+  <!-- Form-level validation -->
+  @if (bookForm.hasError('sameNameAuthor')) {
+    <mat-error>Book name and author cannot be the same.</mat-error>
   }
 
-  <label>
-    Author
-    <input type="text" formControlName="author" />
-  </label>
-  @if (bookForm.controls.author.touched && bookForm.controls.author.hasError('required')) {
-    <p class="error">Author is required.</p>
-  }
-
-  <label>
-    category
-    <input type="text" formControlName="category" />
-  </label>
-
-  <label>
-    Description
-    <input type="text" formControlName="description" />
-  </label>
-
-  @if (bookForm.controls.name.touched &&
-  bookForm.controls.author.touched &&
-  bookForm.hasError('sameNameAuthor')) {
-    <p class="error">Book name and author cannot be the same.</p>
-  }
-
+  <!-- Book tags -->
   <div formArrayName="tags">
     <h3>Book Tags</h3>
 
     @for (tag of tags.controls; track tag; let i = $index) {
       <div>
-        <input type="text" [formControlName]="i" placeholder="Enter a tag" />
+        <mat-form-field appearance="outline">
+          <mat-label>Tag</mat-label>
+          <input matInput [formControlName]="i" />
+        </mat-form-field>
 
-        <button type="button" (click)="removeTag(i)">
+        <button matButton type="button" (click)="removeTag(i)">
           Remove
         </button>
       </div>
     }
 
-    <button type="button" (click)="addTag()">
+    <button matButton="outlined" type="button" (click)="addTag()">
       Add Tag
     </button>
   </div>
 
-  <button type="submit" [disabled]="bookForm.invalid">
-    {{ isEditMode() ? 'Save Changes' : 'Add Book' }}
-  </button>
+  <!-- Form actions -->
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="bookForm.invalid">
+      {{ isEditMode() ? 'Save Changes' : 'Add Book' }}
+    </button>
+
+    <a matButton="outlined" routerLink="/books">Cancel</a>
+  </div>
+
 </form>

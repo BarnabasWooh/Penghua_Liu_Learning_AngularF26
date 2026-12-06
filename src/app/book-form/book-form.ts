@@ -1,7 +1,11 @@
 import {Component, inject, input, effect, computed, viewChild, ElementRef, afterNextRender} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from "@angular/forms";
 import {BookService} from '../services/book';
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 // Validator for whitespace
 function noWhitespace(control: AbstractControl): ValidationErrors | null {
@@ -26,7 +30,12 @@ function nameAuthorValidator(control: AbstractControl): ValidationErrors | null 
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+  RouterLink],
   selector: 'app-book-form',
   styleUrl: './book-form.scss',
   templateUrl: './book-form.html',
@@ -85,6 +94,16 @@ export class BookForm {
       this.router.navigate(['/books', id]);
     }
   }
+  // Available book categories.
+  protected categories = [
+    'Christian',
+    'Fiction',
+    'Fantasy',
+    'Romance',
+    'Dystopian',
+    'Non-fiction',
+    'Other'
+  ];
   protected bookForm = this.fb.nonNullable.group({
     name: ['', [
       Validators.required,

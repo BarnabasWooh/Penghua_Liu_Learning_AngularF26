@@ -6,13 +6,19 @@ import { RouterLink } from '@angular/router';
 import {DecimalPipe} from '@angular/common';
 import { Highlight } from '../directives/highlight';
 import {Confirm} from '../directives/confirm';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   imports: [
     BookListItem,
     RouterLink,
     DecimalPipe,
-    Confirm
+    Confirm,
+    MatCardModule,
+    MatButtonModule,
+    MatProgressBarModule
   ],
   selector: 'app-book-list',
   styleUrl: './book-list.css',
@@ -20,6 +26,8 @@ import {Confirm} from '../directives/confirm';
 })
 export class BookList {
   private bookService = inject(BookService);
+  // Read the loading state.
+  loading = this.bookService.loading;
   bookList = this.bookService.bookList;
 
   booksWithDescription = this.bookService.booksWithDescription;
